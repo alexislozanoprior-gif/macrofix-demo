@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macrofix: repair broken Confluence macros after a Cloud migration</title>
+<meta name="description" content="Find the macros that stopped working after moving from Confluence Data Center to Cloud, see the exact change for each page, repair in bulk and undo.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><strong>Macrofix</strong><a href="demo/">Open the demo</a></header>
+<main>
+  <section class="hero">
+    <h1>Your pages moved to Confluence Cloud. Some macros did not.</h1>
+    <p>Macrofix finds the macros that stopped working, shows what will change on each page, and repairs them in bulk. Repairs can be undone.</p>
+    <a class="button" href="demo/">Try it with sample pages</a>
+  </section>
+
+  <section class="compare" aria-label="Example of a page before and after a repair">
+    <figure>
+      <figcaption>After the move</figcaption>
+      <div class="sheet"><b>Release checklist</b><p>Follow the steps for your platform.</p><p class="broken">Unknown macro: 'deck'</p><p>Ask in the release channel if a step fails.</p></div>
+    </figure>
+    <figure>
+      <figcaption>After Macrofix</figcaption>
+      <div class="sheet"><b>Release checklist</b><p>Follow the steps for your platform.</p>
+        <details open><summary>Windows</summary><p>Tag the build and wait for the signing job.</p></details>
+        <details><summary>macOS</summary><p>Notarise the package before upload.</p></details>
+        <p>Ask in the release channel if a step fails.</p></div>
+    </figure>
+  </section>
+
+  <section class="steps">
+    <h2>From scan to repaired pages</h2>
+    <ol>
+      <li><h3>Scan</h3><p>Read one space or all of them. Scanning never changes a page. Download the result as a spreadsheet file.</p></li>
+      <li><h3>Choose</h3><p>Macros are grouped by name, with a suggested repair where one is safe: keep the content, or turn it into an expandable section or a code block.</p></li>
+      <li><h3>Preview</h3><p>See the source before and after, page by page.</p></li>
+      <li><h3>Repair</h3><p>Apply the changes you approved. Undo any page from History.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Built to leave your content alone</h2>
+    <ul>
+      <li>Only the macros you choose are changed. The rest of the page stays exactly as it was.</li>
+      <li>If someone edits a page after the preview, Macrofix does not overwrite their work.</li>
+      <li>Macros that hid content from some readers are left alone until you decide.</li>
+      <li>It works with each person's own Confluence permissions, and page content stays on Atlassian's platform.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What it does not do</h2>
+    <p>It does not recreate the original app: a PlantUML macro becomes a code block with the diagram source, not a drawing. Blog posts, templates, comments and live docs are not repaired. Macros in the middle of a sentence are listed so you can fix them by hand.</p>
+    <p><strong>Current status:</strong> version 0.1, demonstrated with sample pages. It has not been tested on a live Confluence site and is not on the Atlassian Marketplace yet.</p>
+    <a class="button" href="demo/">Try it with sample pages</a>
+  </section>
+</main>
+<footer>Macrofix is an independent project. Confluence and Atlassian are trademarks of Atlassian.</footer>
+</body>
+</html>
